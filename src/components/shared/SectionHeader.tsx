@@ -1,3 +1,4 @@
+import { Reveal, RevealItem, RevealStagger } from "@/components/shared/Reveal"
 import { cn } from "@/lib/utils"
 
 type SectionHeaderProps = {
@@ -22,43 +23,52 @@ export function SectionHeader({
   descriptionClassName,
 }: SectionHeaderProps) {
   return (
-    <div
+    <RevealStagger
       className={cn(
         "flex max-w-[700px] flex-col gap-4",
         align === "center" && "mx-auto items-center text-center",
-        className
+        className,
       )}
+      stagger={0.1}
     >
       {eyebrow ? (
-        <p
+        <RevealItem>
+          <p
+            className={cn(
+              "text-sm font-medium tracking-wide",
+              tone === "dark" ? "text-brand" : "text-brand",
+            )}
+          >
+            {eyebrow}
+          </p>
+        </RevealItem>
+      ) : null}
+      <RevealItem>
+        <h2
           className={cn(
-            "text-sm font-medium tracking-wide",
-            tone === "dark" ? "text-brand" : "text-brand"
+            "text-[32px] leading-[1.2] font-medium tracking-[-0.8px] text-balance md:text-[42px] md:tracking-[-1.2px] xl:text-[50px]",
+            tone === "dark" ? "text-white" : "text-neutral-09",
+            titleClassName,
           )}
         >
-          {eyebrow}
-        </p>
-      ) : null}
-      <h2
-        className={cn(
-          "text-[32px] leading-[1.2] font-medium tracking-[-0.8px] text-balance md:text-[42px] md:tracking-[-1.2px] xl:text-[50px]",
-          tone === "dark" ? "text-white" : "text-neutral-09",
-          titleClassName
-        )}
-      >
-        {title}
-      </h2>
+          {title}
+        </h2>
+      </RevealItem>
       {description ? (
-        <p
-          className={cn(
-            "text-base leading-[1.6] text-pretty md:text-lg md:leading-[1.5]",
-            tone === "dark" ? "text-neutral-03" : "text-neutral-06",
-            descriptionClassName
-          )}
-        >
-          {description}
-        </p>
+        <RevealItem>
+          <p
+            className={cn(
+              "text-base leading-[1.6] text-pretty md:text-lg md:leading-[1.5]",
+              tone === "dark" ? "text-neutral-03" : "text-neutral-06",
+              descriptionClassName,
+            )}
+          >
+            {description}
+          </p>
+        </RevealItem>
       ) : null}
-    </div>
+    </RevealStagger>
   )
 }
+
+export { Reveal, RevealItem, RevealStagger }

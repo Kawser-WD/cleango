@@ -3,6 +3,7 @@ import eraserIcon from "@/assets/eraser.png";
 import homeIcon from "@/assets/home.png";
 import { Container } from "@/components/shared/Container";
 import { MotionSwapButton } from "@/components/shared/MotionSwapButton";
+import { Reveal, RevealItem, RevealStagger } from "@/components/shared/Reveal";
 import { processSteps } from "@/data/content";
 import { cn } from "@/lib/utils";
 
@@ -61,35 +62,45 @@ export function Process() {
     <section id="process" className="section-pad overflow-hidden bg-[#f5f5f5]">
       <Container>
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
-          <div className="flex max-w-[720px] flex-col gap-4">
-            <p className="text-sm font-medium tracking-wide text-brand uppercase">
-              • Ons proces
-            </p>
-            <h2 className="text-[32px] leading-[1.15] font-medium tracking-[-0.8px] text-neutral-09 text-balance md:text-[42px] md:tracking-[-1.2px] xl:text-[50px]">
-              Uw ruimte weer instapklaar in{" "}
-              <span className="text-brand">drie stappen.</span>
-            </h2>
-          </div>
-          <MotionSwapButton href="#contact" variant="dark">
-            Boek nu
-          </MotionSwapButton>
+          <Reveal>
+            <div className="flex max-w-[720px] flex-col gap-4">
+              <p className="text-sm font-medium tracking-wide text-brand uppercase">
+                • Ons proces
+              </p>
+              <h2 className="font-heading text-[40px] leading-[1.08] font-medium tracking-[-1px] text-neutral-09 text-balance md:text-[52px] md:tracking-[-1.4px] xl:text-[64px] xl:tracking-[-1.8px]">
+                Uw ruimte weer instapklaar in{" "}
+                <span className="text-brand">drie stappen.</span>
+              </h2>
+            </div>
+          </Reveal>
+          <Reveal delay={0.15}>
+            <MotionSwapButton href="#contact" variant="dark">
+              Boek nu
+            </MotionSwapButton>
+          </Reveal>
         </div>
 
-        <div className="relative mt-12 grid gap-5 md:mt-16 md:grid-cols-3 md:items-start md:gap-6 lg:gap-8">
+        <RevealStagger
+          className="relative mt-12 grid gap-5 md:mt-16 md:grid-cols-3 md:items-start md:gap-6 lg:gap-8"
+          stagger={0.12}
+        >
           {processSteps.map((step, index) => (
-            <ProcessCard
+            <RevealItem
               key={step.step}
-              step={step.step}
-              title={step.title}
-              description={step.description}
-              icon={step.icon}
               className={cn(
                 index === 1 && "md:mt-12 lg:mt-16",
                 index === 2 && "md:mt-24 lg:mt-32",
               )}
-            />
+            >
+              <ProcessCard
+                step={step.step}
+                title={step.title}
+                description={step.description}
+                icon={step.icon}
+              />
+            </RevealItem>
           ))}
-        </div>
+        </RevealStagger>
       </Container>
     </section>
   );

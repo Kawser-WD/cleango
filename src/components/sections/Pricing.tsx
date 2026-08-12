@@ -3,6 +3,7 @@ import { Check } from "lucide-react";
 import gogoMascot from "@/assets/image-1.png";
 import { Container } from "@/components/shared/Container";
 import { MotionSwapButton } from "@/components/shared/MotionSwapButton";
+import { Reveal, RevealItem, RevealStagger } from "@/components/shared/Reveal";
 import { pricingCards } from "@/data/content";
 import { cn } from "@/lib/utils";
 
@@ -25,43 +26,46 @@ function PricingCard({
         isDark ? "bg-neutral-09" : "bg-white",
       )}
     >
-      <h3 className="text-lg font-medium tracking-tight text-brand lg:text-xl xl:text-2xl">
-        {title}
-      </h3>
-      <p
-        className={cn(
-          "mt-2 text-sm leading-relaxed",
-          isDark ? "text-white/75" : "text-neutral-07",
-        )}
-      >
-        {description}
-      </p>
+      {/* Fixed top block → buttons stay on the same row across cards */}
+      <div className="flex h-[176px] flex-col sm:h-[184px]">
+        <h3 className="line-clamp-2 text-lg font-medium tracking-tight text-brand lg:text-xl xl:text-2xl">
+          {title}
+        </h3>
+        <p
+          className={cn(
+            "mt-2 line-clamp-3 text-sm leading-relaxed",
+            isDark ? "text-white/75" : "text-neutral-07",
+          )}
+        >
+          {description}
+        </p>
 
-      <div className="mt-5">
-        <p
-          className={cn(
-            "font-heading text-2xl font-medium tracking-tight lg:text-3xl xl:text-4xl",
-            isDark ? "text-white" : "text-neutral-09",
-          )}
-        >
-          {price}
-        </p>
-        <p
-          className={cn(
-            "mt-1 text-sm",
-            isDark ? "text-white/50" : "text-neutral-05",
-          )}
-        >
-          {note}
-        </p>
+        <div className="mt-auto">
+          <p
+            className={cn(
+              "font-heading text-2xl font-medium tracking-tight lg:text-3xl xl:text-4xl",
+              isDark ? "text-white" : "text-neutral-09",
+            )}
+          >
+            {price}
+          </p>
+          <p
+            className={cn(
+              "mt-1 text-sm",
+              isDark ? "text-white/50" : "text-neutral-05",
+            )}
+          >
+            {note}
+          </p>
+        </div>
       </div>
 
-      <div className="mt-5 w-full">
+      <div className="mt-5 w-full shrink-0">
         {isDark ? (
           <MotionSwapButton
             href="#contact"
             variant="brand"
-            className="w-full justify-between bg-brand text-neutral-09 hover:bg-brand-hover"
+            className="relative w-full justify-center bg-brand text-neutral-09 hover:bg-brand-hover [&>span:last-child]:absolute [&>span:last-child]:right-3"
           >
             Boek nu
           </MotionSwapButton>
@@ -69,7 +73,7 @@ function PricingCard({
           <MotionSwapButton
             href="#contact"
             variant="dark"
-            className="w-full justify-between"
+            className="relative w-full justify-center [&>span:last-child]:absolute [&>span:last-child]:right-3"
           >
             Boek nu
           </MotionSwapButton>
@@ -162,21 +166,26 @@ export function Pricing() {
       <div className="relative overflow-hidden rounded-[28px] bg-brand sm:rounded-[32px] lg:rounded-[16px]">
         <div className="relative z-[1] py-12 sm:py-14 md:py-16 lg:py-20">
           <Container>
-            <div className="mx-auto flex max-w-[720px] flex-col items-center gap-4 text-center">
+            <Reveal className="mx-auto flex max-w-[900px] flex-col items-center gap-4 text-center">
               <p className="text-sm font-medium tracking-wide text-white uppercase">
                 • Onze prijzen
               </p>
-              <h2 className="text-[32px] leading-[1.15] font-medium tracking-[-0.8px] text-neutral-09 text-balance md:text-[42px] md:tracking-[-1.2px] xl:text-[50px]">
-                Een eerlijke prijs voor elke opdracht.
+              <h2 className="font-heading text-[48px] leading-[1.05] font-medium tracking-[-1.2px] text-neutral-09 md:text-[64px] md:tracking-[-1.8px] xl:text-[80px] xl:tracking-[-2.2px]">
+                Een eerlijke{" "}
+                <span className="text-white">prijs</span>
+                <br />
+                voor elke opdracht.
               </h2>
-            </div>
+            </Reveal>
           </Container>
 
-          <div className="mt-12 grid w-full grid-cols-1 gap-4 px-4 sm:grid-cols-2 sm:px-5 md:mt-16 md:gap-5 md:px-6 xl:grid-cols-4 xl:px-8">
+          <RevealStagger className="mt-12 grid w-full grid-cols-1 gap-4 px-4 sm:grid-cols-2 sm:px-5 md:mt-16 md:gap-5 md:px-6 xl:grid-cols-4 xl:px-8">
             {pricingCards.map((card) => (
-              <PricingCard key={card.title} {...card} />
+              <RevealItem key={card.title}>
+                <PricingCard {...card} />
+              </RevealItem>
             ))}
-          </div>
+          </RevealStagger>
         </div>
       </div>
     </section>
